@@ -1,22 +1,47 @@
 import pgzrun
+import random
+import time
 WIDTH=800
 HEIGHT=600
 TITLE="the bee and the flower"
+game_over=False
+score=0
 bee=Actor("bee")
 flower=Actor("flower")
 bee.pos=(300,250)
 flower.pos=(200,250)
+def change_variable():
+    global game_over
+    game_over=True
 def draw():
     screen.blit("field",(0,0))
-    bee.draw()
-    flower.draw()
-
+    if game_over==True:
+        screen.draw.text("Game Ended",(400,250))
+    else:    
+        bee.draw()
+        flower.draw()
+    screen.draw.text("score:"+str(score),(400,0))
+    
 
 
 
 
 
 def update():
-    pass
+    if keyboard.left:
+        bee.x=bee.x-5
+    if keyboard.right:
+        bee.x=bee.x+5
+    if keyboard.up:
+        bee.y=bee.y-5
+    if keyboard.down:
+        bee.y=bee.y+5  
 
+    if bee.colliderect(flower):
+        flower.x=random.randint(0,800)
+        flower.y=random.randint(0,600)
+        global score
+        score=score+1
+
+clock.schedule(change_variable,45)
 pgzrun.go()
